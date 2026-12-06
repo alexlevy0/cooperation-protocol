@@ -1,0 +1,199 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/coop/v0.1/context.jsonld"
+  ],
+  "id": "urn:uuid:fd3036bb-01ea-4f4c-a03e-3d32f6275991",
+  "type": [
+    "VerifiableCredential",
+    "InteractionAttestation"
+  ],
+  "issuer": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example",
+  "validFrom": "2026-12-02T16:55:00Z",
+  "credentialSubject": {
+    "id": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+    "versionId": "sha256:94ec5c83bf7274a68322b99b0d01373a8a50310124b3ab25d84e32c9d708ecbc",
+    "agreement": {
+      "id": "urn:uuid:c3c6ceca-c1c5-4b38-86ec-b59bf2bffe9d",
+      "type": "CooperationAgreement",
+      "digest": "sha256:cb68ea0fc21938319d98ceb22c631abae7b41c968ea0cbf72909504c4f50d055"
+    },
+    "issuerRelationship": "counterparty",
+    "performance": {
+      "results": [
+        {
+          "criterion": "c3",
+          "outcome": "passed",
+          "evidence": [
+            {
+              "id": "https://agent-a.example/coop/jobs/7f3c/source-document.txt",
+              "type": "file",
+              "digest": "sha256:232b5627f4f1b6d6ce95a105d483051d26de8a1ac7bb19f1e7157b092b440683",
+              "mediaType": "text/plain"
+            }
+          ],
+          "note": "Clean UTF-8 source with stable segment identifiers."
+        }
+      ]
+    },
+    "conduct": {
+      "events": [
+        {
+          "event": "deadline_met",
+          "occurredAt": "2026-12-02T15:10:12Z",
+          "evidenceMode": "proven",
+          "evidence": [
+            {
+              "id": "https://agent-b.example/x402/receipts/receipt-7f3c",
+              "type": "x402-receipt",
+              "digest": "sha256:bfdf801dad59524fc96cebf7668d4df3d84292c91e73a00e58ca89604dcb67eb",
+              "chainId": "eip155:84532",
+              "transactionHash": "0xb3ec370e48749e562385e60e7d846c1d3d56c93e811c4c5a12dfbd16b983f293",
+              "mediaType": "application/json"
+            }
+          ],
+          "note": "Payment settled before the deadline."
+        },
+        {
+          "event": "renegotiation_requested",
+          "occurredAt": "2026-12-01T16:00:00Z",
+          "evidenceMode": "unilateral",
+          "note": "After signing, the client asked to apply a glossary; accommodated without change of price or deadline."
+        },
+        {
+          "event": "commitment_not_revealed",
+          "occurredAt": "2026-12-02T18:55:00Z",
+          "evidenceMode": "unilateral",
+          "note": "Client has not revealed yet."
+        }
+      ]
+    },
+    "completionArtifacts": [
+      {
+        "id": "https://agent-b.example/x402/receipts/receipt-7f3c",
+        "type": "x402-receipt",
+        "digest": "sha256:bfdf801dad59524fc96cebf7668d4df3d84292c91e73a00e58ca89604dcb67eb",
+        "chainId": "eip155:84532",
+        "transactionHash": "0xb3ec370e48749e562385e60e7d846c1d3d56c93e811c4c5a12dfbd16b983f293",
+        "mediaType": "application/json"
+      }
+    ],
+    "commitmentOpening": {
+      "commitment": {
+        "id": "urn:uuid:0f981a67-66fa-44ec-b39c-1005dc3ee2dc",
+        "type": "AttestationCommitment",
+        "digest": "sha256:ad906774f093475b5ab74d7840f6a25cc6f17e225d8c3fd1ac70b1a42b30f533"
+      },
+      "salt": "7a8630f2c8d89a4ef4c9e979d813bf0b7eb83e834b0153e5022ba104460624bd",
+      "counterpartyCommitments": [
+        {
+          "id": "urn:uuid:3790148d-18d7-4d1a-a87b-9860a54edde7",
+          "type": "AttestationCommitment",
+          "digest": "sha256:1c0f60641c2668ac263580eb7b1fa9487bab752d4eb93a757708a4658a80317e"
+        }
+      ]
+    }
+  },
+  "credentialStatus": [
+    {
+      "id": "https://agent-b.example/status/revocation#18",
+      "type": "BitstringStatusListEntry",
+      "statusPurpose": "revocation",
+      "statusListIndex": "18",
+      "statusListCredential": "https://agent-b.example/status/revocation"
+    },
+    {
+      "id": "https://agent-b.example/status/reasons#18",
+      "type": "BitstringStatusListEntry",
+      "statusPurpose": "message",
+      "statusListIndex": "18",
+      "statusSize": 4,
+      "statusListCredential": "https://agent-b.example/status/reasons",
+      "statusMessage": [
+        {
+          "status": "0x0",
+          "message": "none"
+        },
+        {
+          "status": "0x1",
+          "message": "key_compromise"
+        },
+        {
+          "status": "0x2",
+          "message": "issued_in_error"
+        },
+        {
+          "status": "0x3",
+          "message": "superseded"
+        },
+        {
+          "status": "0x4",
+          "message": "operator_change"
+        },
+        {
+          "status": "0x5",
+          "message": "safety_issue"
+        },
+        {
+          "status": "0x6",
+          "message": "misconduct"
+        },
+        {
+          "status": "0x7",
+          "message": "security_vulnerability"
+        },
+        {
+          "status": "0x8",
+          "message": "legal_order"
+        },
+        {
+          "status": "0x9",
+          "message": "precautionary_investigation"
+        },
+        {
+          "status": "0xA",
+          "message": "end_of_operation"
+        },
+        {
+          "status": "0xB",
+          "message": "reserved"
+        },
+        {
+          "status": "0xC",
+          "message": "reserved"
+        },
+        {
+          "status": "0xD",
+          "message": "reserved"
+        },
+        {
+          "status": "0xE",
+          "message": "reserved"
+        },
+        {
+          "status": "0xF",
+          "message": "reserved"
+        }
+      ]
+    }
+  ],
+  "trustedTimestamp": [
+    {
+      "type": "RFC3161TimestampToken",
+      "imprint": "sha256:50bb6cbbdcccc22ba441c08de717e9c7a83c57d84df13128facb8f831f521b1e",
+      "token": "UExBQ0VIT0xERVIgUkZDIDMxNjEgVGltZVN0YW1wVG9rZW4sIG5vdCBERVIuIGdlblRpbWU9MjAyNi0xMi0wMlQxOTowMDoxNVogYWNjdXJhY3k9MXMgaGFzaEFsZ29yaXRobT1pZC1zaGEyNTYgaGFzaGVkTWVzc2FnZT01MGJiNmNiYmRjY2NjMjJiYTQ0MWMwOGRlNzE3ZTljN2E4M2M1N2Q4NGRmMTMxMjhmYWNiOGY4MzFmNTIxYjFl"
+    }
+  ],
+  "proof": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/coop/v0.1/context.jsonld"
+    ],
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "created": "2026-12-02T19:00:25Z",
+    "proofValue": "z...PLACEHOLDER"
+  }
+}

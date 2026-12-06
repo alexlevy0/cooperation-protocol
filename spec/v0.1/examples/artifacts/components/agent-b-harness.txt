@@ -1,0 +1,3 @@
+Fictional harness description for Agent B (translation agent of Translations Inc.).
+Container image: registry.agent-b.example/agent:1.0.0
+This file stands in for a container image manifest or source archive.

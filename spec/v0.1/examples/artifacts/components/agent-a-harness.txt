@@ -1,0 +1,3 @@
+Fictional harness description for Agent A (procurement assistant of Northwind Publishing).
+Container image: registry.agent-a.example/agent:1.0.0
+This file stands in for a container image manifest or source archive.

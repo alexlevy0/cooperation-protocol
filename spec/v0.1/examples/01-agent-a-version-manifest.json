@@ -1,0 +1,141 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/coop/v0.1/context.jsonld"
+  ],
+  "id": "urn:uuid:2c896fb0-9c56-4e47-b97a-13ea5ec49320",
+  "type": [
+    "VerifiableCredential",
+    "AgentVersionManifest"
+  ],
+  "issuer": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+  "validFrom": "2026-11-20T10:00:00Z",
+  "credentialSubject": {
+    "id": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+    "versionId": "sha256:94ec5c83bf7274a68322b99b0d01373a8a50310124b3ab25d84e32c9d708ecbc",
+    "models": [
+      {
+        "identifier": "example-provider/model-x-2026-10",
+        "provider": "Example Provider (fictional)"
+      }
+    ],
+    "harnessDigest": "sha256:108f776f1ff6b2b3dc77b216c2e64e8e9da42234ffc3ece7095e024b09f75bc8",
+    "promptsDigest": "sha256:f634f72d1e5d74a3de8fbbd0316aeca7185d73d4ba3729931a89e9ce8ed373c7",
+    "toolsDigest": "sha256:4eb056d03b1aa2e1b0d270e705a4d833636e6e3f1363b61cef6ea20b5dc8d17b",
+    "componentLocations": [
+      {
+        "id": "https://agent-a.example/coop/components/harness-v1.txt",
+        "type": "file",
+        "digest": "sha256:108f776f1ff6b2b3dc77b216c2e64e8e9da42234ffc3ece7095e024b09f75bc8",
+        "mediaType": "text/plain"
+      },
+      {
+        "id": "https://agent-a.example/coop/components/prompts-v1.txt",
+        "type": "file",
+        "digest": "sha256:f634f72d1e5d74a3de8fbbd0316aeca7185d73d4ba3729931a89e9ce8ed373c7",
+        "mediaType": "text/plain"
+      },
+      {
+        "id": "https://agent-a.example/coop/components/tools-v1.json",
+        "type": "file",
+        "digest": "sha256:4eb056d03b1aa2e1b0d270e705a4d833636e6e3f1363b61cef6ea20b5dc8d17b",
+        "mediaType": "application/json"
+      }
+    ]
+  },
+  "credentialStatus": [
+    {
+      "id": "https://agent-a.example/status/revocation#17",
+      "type": "BitstringStatusListEntry",
+      "statusPurpose": "revocation",
+      "statusListIndex": "17",
+      "statusListCredential": "https://agent-a.example/status/revocation"
+    },
+    {
+      "id": "https://agent-a.example/status/reasons#17",
+      "type": "BitstringStatusListEntry",
+      "statusPurpose": "message",
+      "statusListIndex": "17",
+      "statusSize": 4,
+      "statusListCredential": "https://agent-a.example/status/reasons",
+      "statusMessage": [
+        {
+          "status": "0x0",
+          "message": "none"
+        },
+        {
+          "status": "0x1",
+          "message": "key_compromise"
+        },
+        {
+          "status": "0x2",
+          "message": "issued_in_error"
+        },
+        {
+          "status": "0x3",
+          "message": "superseded"
+        },
+        {
+          "status": "0x4",
+          "message": "operator_change"
+        },
+        {
+          "status": "0x5",
+          "message": "safety_issue"
+        },
+        {
+          "status": "0x6",
+          "message": "misconduct"
+        },
+        {
+          "status": "0x7",
+          "message": "security_vulnerability"
+        },
+        {
+          "status": "0x8",
+          "message": "legal_order"
+        },
+        {
+          "status": "0x9",
+          "message": "precautionary_investigation"
+        },
+        {
+          "status": "0xA",
+          "message": "end_of_operation"
+        },
+        {
+          "status": "0xB",
+          "message": "reserved"
+        },
+        {
+          "status": "0xC",
+          "message": "reserved"
+        },
+        {
+          "status": "0xD",
+          "message": "reserved"
+        },
+        {
+          "status": "0xE",
+          "message": "reserved"
+        },
+        {
+          "status": "0xF",
+          "message": "reserved"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/coop/v0.1/context.jsonld"
+    ],
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "created": "2026-11-20T10:01:00Z",
+    "proofValue": "z...PLACEHOLDER"
+  }
+}

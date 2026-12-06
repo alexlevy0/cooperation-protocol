@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/coop/v0.1/schemas/OperatorFreeze.schema.json",
+  "title": "OperatorFreeze",
+  "description": "Section 4.8. Freeze or unfreeze record. Validates the whole credential (envelope and credentialSubject). Cooperation Protocol v0.1 (draft).",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "$ref": "#/$defs/Context"
+    },
+    "id": {
+      "$ref": "#/$defs/URI"
+    },
+    "type": {
+      "const": [
+        "VerifiableCredential",
+        "OperatorFreeze"
+      ]
+    },
+    "issuer": {
+      "$ref": "#/$defs/DID"
+    },
+    "validFrom": {
+      "$ref": "#/$defs/DateTime"
+    },
+    "credentialSubject": {
+      "$ref": "#/$defs/OperatorFreezeSubject"
+    },
+    "trustedTimestamp": {
+      "$ref": "#/$defs/TrustedTimestamp"
+    },
+    "proof": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Proof"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Proof"
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "@context",
+    "id",
+    "type",
+    "issuer",
+    "validFrom",
+    "credentialSubject",
+    "proof"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "OperatorFreezeSubject": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/DID"
+        },
+        "action": {
+          "enum": [
+            "freeze",
+            "unfreeze"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/RevocationReason"
+        },
+        "versionIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "effectiveAt": {
+          "$ref": "#/$defs/DateTime"
+        },
+        "accountablePartyAttestation": {
+          "$ref": "#/$defs/RefAccountablePartyAttestation"
+        },
+        "previousFreeze": {
+          "$ref": "#/$defs/RefOperatorFreeze"
+        },
+        "incidentReports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RefIncidentReport"
+          }
+        },
+        "statement": {
+          "$ref": "#/$defs/LongText"
+        }
+      },
+      "required": [
+        "id",
+        "action",
+        "effectiveAt",
+        "accountablePartyAttestation"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "description": "A freeze carries a reason.",
+          "properties": {
+            "action": {
+              "const": "freeze"
+            }
+          },
+          "required": [
+            "reason"
+          ]
+        },
+        {
+          "description": "An unfreeze references the freeze it lifts.",
+          "properties": {
+            "action": {
+              "const": "unfreeze"
+            }
+          },
+          "required": [
+            "previousFreeze"
+          ]
+        }
+      ]
+    },
+    "DID": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$",
+      "description": "A DID (no path, query or fragment). Section 4."
+    },
+    "DIDURL": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:[A-Za-z0-9._:%-]+(/[^?#\\s]*)?(\\?[^#\\s]*)?#\\S+$",
+      "description": "A DID URL with a fragment identifying a verification method. Section 3.2."
+    },
+    "URI": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$",
+      "description": "An absolute URI."
+    },
+    "DateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "description": "XML Schema dateTimeStamp in UTC with the Z designator. Section 3.1."
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 digest as 'sha256:' followed by 64 lowercase hex digits. Section 3.4."
+    },
+    "Base64": {
+      "type": "string",
+      "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+      "description": "Base64 (RFC 4648 section 4) with padding."
+    },
+    "LongText": {
+      "type": "string",
+      "pattern": "^[\\s\\S]{0,4000}$",
+      "description": "Free text, at most 4000 characters (enforced by pattern because maxLength is outside the validator keyword subset)."
+    },
+    "Context": {
+      "description": "Section 3.1: exactly the VC 2.0 context followed by the v0.1 context.",
+      "const": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/coop/v0.1/context.jsonld"
+      ]
+    },
+    "Proof": {
+      "type": "object",
+      "description": "Data Integrity proof (section 3.2). Only the properties listed are allowed (no id, expires, domain, challenge, nonce or previousProof). The cryptosuite is not fixed by the schema so that a verifier can report unsupported_cryptosuite (section 6.1.2, step 7).",
+      "properties": {
+        "@context": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Context"
+            }
+          ],
+          "description": "Copy of the secured document's @context, set by eddsa-jcs-2022 (VC-DI-EDDSA, Create Proof) and covered by the signature. REQUIRED when cryptosuite is eddsa-jcs-2022 (section 3.2)."
+        },
+        "type": {
+          "const": "DataIntegrityProof"
+        },
+        "cryptosuite": {
+          "type": "string",
+          "minLength": 1,
+          "description": "MUST be eddsa-jcs-2022 in v0.1; any other value is reported as unsupported_cryptosuite (section 6.1.2, step 7), so the schema does not fix it."
+        },
+        "proofPurpose": {
+          "const": "assertionMethod"
+        },
+        "verificationMethod": {
+          "$ref": "#/$defs/DIDURL"
+        },
+        "created": {
+          "$ref": "#/$defs/DateTime"
+        },
+        "proofValue": {
+          "type": "string",
+          "pattern": "^z\\S+$",
+          "description": "Multibase (base58btc) signature. Example placeholders such as z...PLACEHOLDER pass the schema and fail cryptographic verification."
+        }
+      },
+      "required": [
+        "type",
+        "cryptosuite",
+        "proofPurpose",
+        "verificationMethod",
+        "created",
+        "proofValue"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "description": "eddsa-jcs-2022 proofs carry @context (VC-DI-EDDSA, Create Proof).",
+          "properties": {
+            "cryptosuite": {
+              "const": "eddsa-jcs-2022"
+            }
+          },
+          "required": [
+            "@context"
+          ]
+        },
+        {
+          "description": "Other suites: unsupported in v0.1, reported by the verifier, not by the schema.",
+          "properties": {
+            "cryptosuite": {
+              "type": "string",
+              "pattern": "^(?!eddsa-jcs-2022$)"
+            }
+          }
+        }
+      ]
+    },
+    "TimestampEvidence": {
+      "description": "Trusted time evidence (section 3.8.1).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RFC3161TimestampToken"
+        },
+        {
+          "$ref": "#/$defs/TransparencyLogReceipt"
+        }
+      ]
+    },
+    "RFC3161TimestampToken": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "RFC3161TimestampToken"
+        },
+        "imprint": {
+          "$ref": "#/$defs/Digest"
+        },
+        "token": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "minLength": 1,
+          "description": "DER-encoded TimeStampToken, base64 with padding."
+        }
+      },
+      "required": [
+        "type",
+        "imprint",
+        "token"
+      ],
+      "additionalProperties": false
+    },
+    "TransparencyLogReceipt": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "TransparencyLogReceipt"
+        },
+        "imprint": {
+          "$ref": "#/$defs/Digest"
+        },
+        "log": {
+          "$ref": "#/$defs/URI"
+        },
+        "receipt": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "minLength": 1
+        },
+        "receiptFormat": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "imprint",
+        "log",
+        "receipt",
+        "receiptFormat"
+      ],
+      "additionalProperties": false
+    },
+    "TrustedTimestamp": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/TimestampEvidence"
+      }
+    },
+    "RevocationReason": {
+      "type": "string",
+      "description": "Closed vocabulary: values of vocab/revocation-reasons.json (section 5.4).",
+      "enum": [
+        "key_compromise",
+        "issued_in_error",
+        "superseded",
+        "operator_change",
+        "safety_issue",
+        "misconduct",
+        "security_vulnerability",
+        "legal_order",
+        "precautionary_investigation",
+        "end_of_operation"
+      ]
+    },
+    "RefAccountablePartyAttestation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "AccountablePartyAttestation"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type AccountablePartyAttestation (section 3.7.2)."
+    },
+    "RefOperatorFreeze": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "OperatorFreeze"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type OperatorFreeze (section 3.7.2)."
+    },
+    "RefIncidentReport": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "IncidentReport"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type IncidentReport (section 3.7.2)."
+    }
+  }
+}

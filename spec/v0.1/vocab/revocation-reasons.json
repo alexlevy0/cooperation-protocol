@@ -1,0 +1,86 @@
+{
+  "vocabulary": "revocation-reasons",
+  "version": "0.1",
+  "terms": [
+    {
+      "id": "key_compromise",
+      "label": "Key compromise",
+      "definition": "A key used to sign the object may be compromised.",
+      "status": "0x1",
+      "class": "security",
+      "incidentCategory": true
+    },
+    {
+      "id": "issued_in_error",
+      "label": "Issued in error",
+      "definition": "The object should not have been issued.",
+      "status": "0x2",
+      "class": "administrative",
+      "incidentCategory": false
+    },
+    {
+      "id": "superseded",
+      "label": "Superseded",
+      "definition": "Replaced by a newer object.",
+      "status": "0x3",
+      "class": "administrative",
+      "incidentCategory": false
+    },
+    {
+      "id": "operator_change",
+      "label": "Operator change",
+      "definition": "Ended by a handover to another operator.",
+      "status": "0x4",
+      "class": "administrative",
+      "incidentCategory": false
+    },
+    {
+      "id": "safety_issue",
+      "label": "Safety issue",
+      "definition": "The version behaved, or may behave, in a way that endangers people, systems or property.",
+      "status": "0x5",
+      "class": "safety",
+      "incidentCategory": true
+    },
+    {
+      "id": "misconduct",
+      "label": "Misconduct",
+      "definition": "The version or its controller acted deceptively, fraudulently or in breach of law or agreement.",
+      "status": "0x6",
+      "class": "misconduct",
+      "incidentCategory": true
+    },
+    {
+      "id": "security_vulnerability",
+      "label": "Security vulnerability",
+      "definition": "The version has an exploitable vulnerability.",
+      "status": "0x7",
+      "class": "security",
+      "incidentCategory": true
+    },
+    {
+      "id": "legal_order",
+      "label": "Legal order",
+      "definition": "Required by a court, regulator or other lawful authority.",
+      "status": "0x8",
+      "class": "administrative",
+      "incidentCategory": false
+    },
+    {
+      "id": "precautionary_investigation",
+      "label": "Precautionary investigation",
+      "definition": "Suspended pending investigation; no finding yet.",
+      "status": "0x9",
+      "class": "administrative",
+      "incidentCategory": false
+    },
+    {
+      "id": "end_of_operation",
+      "label": "End of operation",
+      "definition": "The operator stopped operating the agent or version.",
+      "status": "0xA",
+      "class": "administrative",
+      "incidentCategory": false
+    }
+  ]
+}

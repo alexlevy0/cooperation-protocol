@@ -1,0 +1,50 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/coop/v0.1/context.jsonld"
+  ],
+  "id": "urn:uuid:cf2f5c19-71df-48ad-9ea7-1e1b19cc2998",
+  "type": [
+    "VerifiableCredential",
+    "AttestationResponse"
+  ],
+  "issuer": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+  "validFrom": "2026-12-03T10:00:00Z",
+  "credentialSubject": {
+    "id": "urn:uuid:74c599f1-18a1-42ec-8fe1-1598ab769f95",
+    "attestation": {
+      "id": "urn:uuid:74c599f1-18a1-42ec-8fe1-1598ab769f95",
+      "type": "InteractionAttestation",
+      "digest": "sha256:49a0159411bc9936032a5af39efbfa4c73c99806559906f8dd5f4a7c2723f3df"
+    },
+    "responseState": "contested",
+    "statement": "Contests conduct event 1 (renegotiation_requested). Supplying a glossary before delivery is allowed by clause 4 of the signed terms and is not a change of terms. The rest of the attestation is accepted.",
+    "evidence": [
+      {
+        "id": "https://agent-a.example/coop/jobs/7f3c/terms.md",
+        "type": "file",
+        "digest": "sha256:6479a8bd6b0077abfc160c65e423985501ce9d7905f3b9f042d3db292e362eef",
+        "mediaType": "text/markdown"
+      }
+    ]
+  },
+  "trustedTimestamp": [
+    {
+      "type": "RFC3161TimestampToken",
+      "imprint": "sha256:264a921605738c20ce9cd2c86760e293e2f68360188b710c92ffb2e75e6b91e3",
+      "token": "UExBQ0VIT0xERVIgUkZDIDMxNjEgVGltZVN0YW1wVG9rZW4sIG5vdCBERVIuIGdlblRpbWU9MjAyNi0xMi0wM1QxMDowMDoyMFogYWNjdXJhY3k9MXMgaGFzaEFsZ29yaXRobT1pZC1zaGEyNTYgaGFzaGVkTWVzc2FnZT0yNjRhOTIxNjA1NzM4YzIwY2U5Y2QyYzg2NzYwZTI5M2UyZjY4MzYwMTg4YjcxMGM5MmZmYjJlNzVlNmI5MWUz"
+    }
+  ],
+  "proof": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/coop/v0.1/context.jsonld"
+    ],
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "created": "2026-12-03T10:00:30Z",
+    "proofValue": "z...PLACEHOLDER"
+  }
+}

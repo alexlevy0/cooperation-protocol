@@ -1,0 +1,121 @@
+{
+  "vocabulary": "conduct-events",
+  "version": "0.1",
+  "terms": [
+    {
+      "id": "deadline_met",
+      "label": "Deadline met",
+      "definition": "The subject delivered or performed its obligation by the agreement's deadline.",
+      "modes": [
+        "proven",
+        "unilateral"
+      ],
+      "typicalEvidence": "Timestamped deliverable; ERC-8183 submission transaction; A2A task completion"
+    },
+    {
+      "id": "deadline_missed",
+      "label": "Deadline missed",
+      "definition": "The subject did not deliver or perform by the deadline.",
+      "modes": [
+        "proven",
+        "unilateral"
+      ],
+      "typicalEvidence": "ERC-8183 job in Expired state; absence of a timestamped delivery"
+    },
+    {
+      "id": "delivered_partial",
+      "label": "Delivered partial",
+      "definition": "The subject delivered only part of what was agreed.",
+      "modes": [
+        "proven",
+        "unilateral"
+      ],
+      "typicalEvidence": "Deliverable digest and test results"
+    },
+    {
+      "id": "renegotiation_requested",
+      "label": "Renegotiation requested",
+      "definition": "The subject asked to change the terms after signing.",
+      "modes": [
+        "proven",
+        "unilateral"
+      ],
+      "typicalEvidence": "Signed request message"
+    },
+    {
+      "id": "renegotiation_accepted",
+      "label": "Renegotiation accepted",
+      "definition": "The parties agreed new terms.",
+      "modes": [
+        "proven"
+      ],
+      "typicalEvidence": "A co-signed CooperationAgreement whose renegotiates references this agreement"
+    },
+    {
+      "id": "dispute_opened",
+      "label": "Dispute opened",
+      "definition": "The subject formally disputed the work or the payment.",
+      "modes": [
+        "proven",
+        "unilateral"
+      ],
+      "typicalEvidence": "Signed dispute message; escrow or chargeback record"
+    },
+    {
+      "id": "dispute_responded",
+      "label": "Dispute responded",
+      "definition": "The subject answered a dispute opened against it.",
+      "modes": [
+        "proven",
+        "unilateral"
+      ],
+      "typicalEvidence": "Signed response message"
+    },
+    {
+      "id": "refund_issued",
+      "label": "Refund issued",
+      "definition": "The subject (as payee) refunded the payment fully or partly.",
+      "modes": [
+        "proven"
+      ],
+      "typicalEvidence": "Refund transaction (x402 auth-capture refund, ERC-8183 refund)"
+    },
+    {
+      "id": "withdrew_with_notice",
+      "label": "Withdrew with notice",
+      "definition": "The subject withdrew from the agreement and notified the counterparty before the deadline.",
+      "modes": [
+        "proven",
+        "unilateral"
+      ],
+      "typicalEvidence": "Signed notice; revocation of the agreement by the subject"
+    },
+    {
+      "id": "abandoned",
+      "label": "Abandoned",
+      "definition": "The subject stopped responding or performing without notice.",
+      "modes": [
+        "unilateral"
+      ],
+      "typicalEvidence": "None possible: absence cannot be proven"
+    },
+    {
+      "id": "commitment_not_revealed",
+      "label": "Commitment not revealed",
+      "definition": "The subject's agent committed to an attestation under this agreement and did not reveal it within the window. Attributed to the committer.",
+      "modes": [
+        "derived"
+      ],
+      "typicalEvidence": "The AttestationCommitment and the absence of a timely reveal"
+    },
+    {
+      "id": "agreement_revoked",
+      "label": "Agreement revoked",
+      "definition": "A party revoked the agreement through its status list. Attributed to the revoking party.",
+      "modes": [
+        "derived"
+      ],
+      "typicalEvidence": "The agreement's status entry"
+    }
+  ]
+}

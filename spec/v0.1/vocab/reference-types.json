@@ -1,0 +1,176 @@
+{
+  "vocabulary": "reference-types",
+  "version": "0.1",
+  "terms": [
+    {
+      "id": "AgentVersionManifest",
+      "label": "AgentVersionManifest",
+      "definition": "A protocol object of type AgentVersionManifest.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "AccountablePartyAttestation",
+      "label": "AccountablePartyAttestation",
+      "definition": "A protocol object of type AccountablePartyAttestation.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "CooperationAgreement",
+      "label": "CooperationAgreement",
+      "definition": "A protocol object of type CooperationAgreement.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "AttestationCommitment",
+      "label": "AttestationCommitment",
+      "definition": "A protocol object of type AttestationCommitment.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "InteractionAttestation",
+      "label": "InteractionAttestation",
+      "definition": "A protocol object of type InteractionAttestation.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "AttestationResponse",
+      "label": "AttestationResponse",
+      "definition": "A protocol object of type AttestationResponse.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "OperatorHandover",
+      "label": "OperatorHandover",
+      "definition": "A protocol object of type OperatorHandover.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "OperatorFreeze",
+      "label": "OperatorFreeze",
+      "definition": "A protocol object of type OperatorFreeze.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "IncidentReport",
+      "label": "IncidentReport",
+      "definition": "A protocol object of type IncidentReport.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "file",
+      "label": "File",
+      "definition": "Any document or file (terms, deliverable, test suite, statement).",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "x402-offer",
+      "label": "X402 offer",
+      "definition": "A signed offer under the x402 offer-and-receipt extension.",
+      "digest": "required",
+      "chainId": "optional",
+      "transactionHash": "forbidden",
+      "state": "forbidden",
+      "mediaType": "required"
+    },
+    {
+      "id": "x402-receipt",
+      "label": "X402 receipt",
+      "definition": "A signed receipt under the x402 offer-and-receipt extension.",
+      "digest": "required",
+      "chainId": "required_as_completion_artifact",
+      "transactionHash": "required_as_completion_artifact",
+      "state": "forbidden",
+      "mediaType": "required"
+    },
+    {
+      "id": "erc8183-job",
+      "label": "Erc8183 job",
+      "definition": "An ERC-8183 job. Jobs are mutable, so no digest is allowed.",
+      "digest": "forbidden",
+      "chainId": "required",
+      "transactionHash": "required_as_completion_artifact",
+      "state": "required_as_completion_artifact",
+      "mediaType": "optional"
+    },
+    {
+      "id": "a2a-task",
+      "label": "A2a task",
+      "definition": "An A2A task.",
+      "digest": "optional",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "optional",
+      "mediaType": "required_with_digest"
+    },
+    {
+      "id": "ap2-mandate",
+      "label": "Ap2 mandate",
+      "definition": "An AP2 checkout or payment mandate. Context only, never a completion artifact.",
+      "digest": "required",
+      "chainId": "forbidden",
+      "transactionHash": "forbidden",
+      "state": "optional",
+      "mediaType": "required"
+    },
+    {
+      "id": "eas-attestation",
+      "label": "Eas attestation",
+      "definition": "An Ethereum Attestation Service attestation carrying an anchor.",
+      "digest": "forbidden",
+      "chainId": "required",
+      "transactionHash": "optional",
+      "state": "forbidden",
+      "mediaType": "optional"
+    },
+    {
+      "id": "erc8004-feedback",
+      "label": "Erc8004 feedback",
+      "definition": "An ERC-8004 feedback entry carrying an anchor.",
+      "digest": "forbidden",
+      "chainId": "required",
+      "transactionHash": "optional",
+      "state": "forbidden",
+      "mediaType": "optional"
+    }
+  ]
+}

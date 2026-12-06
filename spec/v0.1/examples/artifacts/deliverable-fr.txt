@@ -1,0 +1,4 @@
+[s1] Déballez l'appareil et posez-le sur une surface plane.
+[s2] Branchez l'adaptateur secteur avant d'appuyer sur le bouton de démarrage.
+[s3] Le voyant d'état passe au vert lorsque l'appareil est prêt.
+[s4] Nettoyez le filtre une fois par mois avec un chiffon sec.

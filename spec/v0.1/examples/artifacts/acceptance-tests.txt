@@ -1,0 +1,5 @@
+Acceptance test suite for job 7f3c (fictional).
+c1-segments: every segment id [sN] of the source appears exactly once in the deliverable, in the same order.
+c1-language: every deliverable segment is detected as French (fr) with confidence >= 0.95.
+c1-glossary: every glossary term supplied by the client before delivery is rendered as specified.
+c1-placeholders: no segment is empty or contains untranslated English sentences.
