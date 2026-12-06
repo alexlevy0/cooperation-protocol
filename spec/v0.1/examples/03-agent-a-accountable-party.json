@@ -1,0 +1,146 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/coop/v0.1/context.jsonld"
+  ],
+  "id": "urn:uuid:5f387979-139b-47bc-a4df-f2502d00af15",
+  "type": [
+    "VerifiableCredential",
+    "AccountablePartyAttestation"
+  ],
+  "issuer": "did:webvh:Qmb6ddt1mzUDyaPCFKqjqxuWxFptHgixvRB6SYon9z6vVc:northwind-publishing.example",
+  "validFrom": "2026-11-01T00:00:00Z",
+  "validUntil": "2027-11-01T00:00:00Z",
+  "credentialSubject": {
+    "id": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+    "issuerRole": "accountable_party",
+    "accountableParty": {
+      "partyType": "organization",
+      "id": "did:webvh:Qmb6ddt1mzUDyaPCFKqjqxuWxFptHgixvRB6SYon9z6vVc:northwind-publishing.example",
+      "name": "Northwind Publishing GmbH (fictional)",
+      "jurisdiction": "DE"
+    },
+    "capacity": "operator",
+    "delegationScope": {
+      "taskContexts": [
+        "translation",
+        "summarization",
+        "procurement"
+      ],
+      "maxValue": {
+        "amount": "100",
+        "currency": "USDC@eip155:84532"
+      },
+      "description": "May hire providers for publishing-related tasks up to 100 USDC per agreement (fictional)."
+    }
+  },
+  "credentialStatus": [
+    {
+      "id": "https://northwind-publishing.example/status/revocation#3",
+      "type": "BitstringStatusListEntry",
+      "statusPurpose": "revocation",
+      "statusListIndex": "3",
+      "statusListCredential": "https://northwind-publishing.example/status/revocation"
+    },
+    {
+      "id": "https://northwind-publishing.example/status/reasons#3",
+      "type": "BitstringStatusListEntry",
+      "statusPurpose": "message",
+      "statusListIndex": "3",
+      "statusSize": 4,
+      "statusListCredential": "https://northwind-publishing.example/status/reasons",
+      "statusMessage": [
+        {
+          "status": "0x0",
+          "message": "none"
+        },
+        {
+          "status": "0x1",
+          "message": "key_compromise"
+        },
+        {
+          "status": "0x2",
+          "message": "issued_in_error"
+        },
+        {
+          "status": "0x3",
+          "message": "superseded"
+        },
+        {
+          "status": "0x4",
+          "message": "operator_change"
+        },
+        {
+          "status": "0x5",
+          "message": "safety_issue"
+        },
+        {
+          "status": "0x6",
+          "message": "misconduct"
+        },
+        {
+          "status": "0x7",
+          "message": "security_vulnerability"
+        },
+        {
+          "status": "0x8",
+          "message": "legal_order"
+        },
+        {
+          "status": "0x9",
+          "message": "precautionary_investigation"
+        },
+        {
+          "status": "0xA",
+          "message": "end_of_operation"
+        },
+        {
+          "status": "0xB",
+          "message": "reserved"
+        },
+        {
+          "status": "0xC",
+          "message": "reserved"
+        },
+        {
+          "status": "0xD",
+          "message": "reserved"
+        },
+        {
+          "status": "0xE",
+          "message": "reserved"
+        },
+        {
+          "status": "0xF",
+          "message": "reserved"
+        }
+      ]
+    }
+  ],
+  "proof": [
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/coop/v0.1/context.jsonld"
+      ],
+      "type": "DataIntegrityProof",
+      "cryptosuite": "eddsa-jcs-2022",
+      "verificationMethod": "did:webvh:Qmb6ddt1mzUDyaPCFKqjqxuWxFptHgixvRB6SYon9z6vVc:northwind-publishing.example#key-1",
+      "proofPurpose": "assertionMethod",
+      "created": "2026-11-01T00:05:00Z",
+      "proofValue": "z...PLACEHOLDER"
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/coop/v0.1/context.jsonld"
+      ],
+      "type": "DataIntegrityProof",
+      "cryptosuite": "eddsa-jcs-2022",
+      "verificationMethod": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example#key-1",
+      "proofPurpose": "assertionMethod",
+      "created": "2026-11-01T00:05:00Z",
+      "proofValue": "z...PLACEHOLDER"
+    }
+  ]
+}

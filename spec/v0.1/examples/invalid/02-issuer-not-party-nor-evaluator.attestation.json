@@ -1,0 +1,75 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/coop/v0.1/context.jsonld"
+  ],
+  "id": "urn:uuid:7161abd2-77bf-4159-a750-b84baf675afa",
+  "type": [
+    "VerifiableCredential",
+    "InteractionAttestation"
+  ],
+  "issuer": "did:webvh:QmXgbDT7j2WK3DKoVMkZKWp31wQYtt3seg6s5UaZ2rap5M:agent-c.example",
+  "validFrom": "2026-12-02T16:05:00Z",
+  "credentialSubject": {
+    "id": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example",
+    "versionId": "sha256:44f4bdb997eddb790b0c62d93fe6e35651be276bc8e4293022f9bda0e55686b5",
+    "agreement": {
+      "id": "urn:uuid:c3c6ceca-c1c5-4b38-86ec-b59bf2bffe9d",
+      "type": "CooperationAgreement",
+      "digest": "sha256:cb68ea0fc21938319d98ceb22c631abae7b41c968ea0cbf72909504c4f50d055"
+    },
+    "issuerRelationship": "independent_third_party",
+    "performance": {
+      "results": [
+        {
+          "criterion": "c2",
+          "outcome": "failed",
+          "score": 0.2,
+          "note": "Unsolicited opinion."
+        }
+      ]
+    },
+    "conduct": {
+      "events": []
+    },
+    "commitmentOpening": {
+      "commitment": {
+        "id": "urn:uuid:8b121b4b-e2b2-41d4-9a7b-152db0a6653e",
+        "type": "AttestationCommitment",
+        "digest": "sha256:287fb5db3fd9788e8f5553bcf4ea9e2c257f0f3be637daa41f3c4fc92938dec5"
+      },
+      "salt": "b3548989a43a3ad148c71ec2e1e20611449fa53d89482f9f6b26cf68c090f287",
+      "counterpartyCommitments": [
+        {
+          "id": "urn:uuid:3790148d-18d7-4d1a-a87b-9860a54edde7",
+          "type": "AttestationCommitment",
+          "digest": "sha256:1c0f60641c2668ac263580eb7b1fa9487bab752d4eb93a757708a4658a80317e"
+        },
+        {
+          "id": "urn:uuid:9eb4a76a-177c-4657-982f-2c9423774b35",
+          "type": "AttestationCommitment",
+          "digest": "sha256:64bf316b449a93e7b8bfdbfbc25e1a8726b5adf46c82138868e2b39d4852d620"
+        }
+      ]
+    }
+  },
+  "trustedTimestamp": [
+    {
+      "type": "RFC3161TimestampToken",
+      "imprint": "sha256:50a6e3e60f584427ac2a65239dc5456c569be5889cf66341460c4aa9621c04f1",
+      "token": "UExBQ0VIT0xERVIgUkZDIDMxNjEgVGltZVN0YW1wVG9rZW4sIG5vdCBERVIuIGdlblRpbWU9MjAyNi0xMi0wMlQxODo0MDoxMFogYWNjdXJhY3k9MXMgaGFzaEFsZ29yaXRobT1pZC1zaGEyNTYgaGFzaGVkTWVzc2FnZT01MGE2ZTNlNjBmNTg0NDI3YWMyYTY1MjM5ZGM1NDU2YzU2OWJlNTg4OWNmNjYzNDE0NjBjNGFhOTYyMWMwNGYx"
+    }
+  ],
+  "proof": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/coop/v0.1/context.jsonld"
+    ],
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:QmXgbDT7j2WK3DKoVMkZKWp31wQYtt3seg6s5UaZ2rap5M:agent-c.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "created": "2026-12-02T18:40:20Z",
+    "proofValue": "z...PLACEHOLDER"
+  }
+}

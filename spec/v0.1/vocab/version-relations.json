@@ -1,0 +1,24 @@
+{
+  "vocabulary": "version-relations",
+  "version": "0.1",
+  "terms": [
+    {
+      "id": "upgrade",
+      "label": "Upgrade",
+      "definition": "A new version of the same agent, replacing its parent.",
+      "sameIdentifier": true
+    },
+    {
+      "id": "fork",
+      "label": "Fork",
+      "definition": "A new agent derived from the parent and modified.",
+      "sameIdentifier": false
+    },
+    {
+      "id": "clone",
+      "label": "Clone",
+      "definition": "A new agent whose models, harness, prompts, tools and additional components are identical to the parent's.",
+      "sameIdentifier": false
+    }
+  ]
+}

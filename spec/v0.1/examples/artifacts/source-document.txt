@@ -1,0 +1,4 @@
+[s1] Unpack the device and place it on a flat surface.
+[s2] Connect the power adapter before pressing the start button.
+[s3] The status light turns green when the device is ready.
+[s4] Clean the filter once a month with a dry cloth.

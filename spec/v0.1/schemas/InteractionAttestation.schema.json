@@ -1,0 +1,1588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/coop/v0.1/schemas/InteractionAttestation.schema.json",
+  "title": "InteractionAttestation",
+  "description": "Section 4.5. Performance and conduct assessment of one party's version. Validates the whole credential (envelope and credentialSubject). Cooperation Protocol v0.1 (draft).",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "$ref": "#/$defs/Context"
+    },
+    "id": {
+      "$ref": "#/$defs/URI"
+    },
+    "type": {
+      "const": [
+        "VerifiableCredential",
+        "InteractionAttestation"
+      ]
+    },
+    "issuer": {
+      "$ref": "#/$defs/DID"
+    },
+    "validFrom": {
+      "$ref": "#/$defs/DateTime"
+    },
+    "credentialSubject": {
+      "$ref": "#/$defs/InteractionAttestationSubject"
+    },
+    "credentialStatus": {
+      "$ref": "#/$defs/CredentialStatus"
+    },
+    "trustedTimestamp": {
+      "$ref": "#/$defs/TrustedTimestamp"
+    },
+    "proof": {
+      "$ref": "#/$defs/Proof"
+    }
+  },
+  "required": [
+    "@context",
+    "id",
+    "type",
+    "issuer",
+    "validFrom",
+    "credentialSubject",
+    "trustedTimestamp",
+    "proof"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "InteractionAttestationSubject": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/DID"
+        },
+        "versionId": {
+          "$ref": "#/$defs/Digest"
+        },
+        "agreement": {
+          "$ref": "#/$defs/RefCooperationAgreement"
+        },
+        "issuerRelationship": {
+          "$ref": "#/$defs/EvaluatorRelationshipType"
+        },
+        "performance": {
+          "$ref": "#/$defs/Performance"
+        },
+        "conduct": {
+          "$ref": "#/$defs/Conduct"
+        },
+        "completionArtifacts": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/RefX402ReceiptCompletion"
+              },
+              {
+                "$ref": "#/$defs/RefErc8183JobCompletion"
+              }
+            ]
+          }
+        },
+        "commitmentOpening": {
+          "$ref": "#/$defs/CommitmentOpening"
+        }
+      },
+      "required": [
+        "id",
+        "versionId",
+        "agreement",
+        "issuerRelationship",
+        "performance",
+        "conduct",
+        "commitmentOpening"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "description": "performance.results is non-empty.",
+          "properties": {
+            "performance": {
+              "properties": {
+                "results": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "conduct.events is non-empty.",
+          "properties": {
+            "conduct": {
+              "properties": {
+                "events": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DID": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$",
+      "description": "A DID (no path, query or fragment). Section 4."
+    },
+    "DIDURL": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:[A-Za-z0-9._:%-]+(/[^?#\\s]*)?(\\?[^#\\s]*)?#\\S+$",
+      "description": "A DID URL with a fragment identifying a verification method. Section 3.2."
+    },
+    "URI": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$",
+      "description": "An absolute URI."
+    },
+    "DateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "description": "XML Schema dateTimeStamp in UTC with the Z designator. Section 3.1."
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 digest as 'sha256:' followed by 64 lowercase hex digits. Section 3.4."
+    },
+    "ChainId": {
+      "type": "string",
+      "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}$",
+      "description": "CAIP-2 chain identifier, for example eip155:84532."
+    },
+    "TransactionHash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$",
+      "description": "0x followed by 64 lowercase hex digits."
+    },
+    "MediaType": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*/[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*(\\s*;.*)?$",
+      "description": "IANA media type."
+    },
+    "Base64": {
+      "type": "string",
+      "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+      "description": "Base64 (RFC 4648 section 4) with padding."
+    },
+    "ShortText": {
+      "type": "string",
+      "pattern": "^[\\s\\S]{0,1000}$",
+      "description": "Free text, at most 1000 characters (enforced by pattern because maxLength is outside the validator keyword subset)."
+    },
+    "Context": {
+      "description": "Section 3.1: exactly the VC 2.0 context followed by the v0.1 context.",
+      "const": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/coop/v0.1/context.jsonld"
+      ]
+    },
+    "Proof": {
+      "type": "object",
+      "description": "Data Integrity proof (section 3.2). Only the properties listed are allowed (no id, expires, domain, challenge, nonce or previousProof). The cryptosuite is not fixed by the schema so that a verifier can report unsupported_cryptosuite (section 6.1.2, step 7).",
+      "properties": {
+        "@context": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Context"
+            }
+          ],
+          "description": "Copy of the secured document's @context, set by eddsa-jcs-2022 (VC-DI-EDDSA, Create Proof) and covered by the signature. REQUIRED when cryptosuite is eddsa-jcs-2022 (section 3.2)."
+        },
+        "type": {
+          "const": "DataIntegrityProof"
+        },
+        "cryptosuite": {
+          "type": "string",
+          "minLength": 1,
+          "description": "MUST be eddsa-jcs-2022 in v0.1; any other value is reported as unsupported_cryptosuite (section 6.1.2, step 7), so the schema does not fix it."
+        },
+        "proofPurpose": {
+          "const": "assertionMethod"
+        },
+        "verificationMethod": {
+          "$ref": "#/$defs/DIDURL"
+        },
+        "created": {
+          "$ref": "#/$defs/DateTime"
+        },
+        "proofValue": {
+          "type": "string",
+          "pattern": "^z\\S+$",
+          "description": "Multibase (base58btc) signature. Example placeholders such as z...PLACEHOLDER pass the schema and fail cryptographic verification."
+        }
+      },
+      "required": [
+        "type",
+        "cryptosuite",
+        "proofPurpose",
+        "verificationMethod",
+        "created",
+        "proofValue"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "description": "eddsa-jcs-2022 proofs carry @context (VC-DI-EDDSA, Create Proof).",
+          "properties": {
+            "cryptosuite": {
+              "const": "eddsa-jcs-2022"
+            }
+          },
+          "required": [
+            "@context"
+          ]
+        },
+        {
+          "description": "Other suites: unsupported in v0.1, reported by the verifier, not by the schema.",
+          "properties": {
+            "cryptosuite": {
+              "type": "string",
+              "pattern": "^(?!eddsa-jcs-2022$)"
+            }
+          }
+        }
+      ]
+    },
+    "TimestampEvidence": {
+      "description": "Trusted time evidence (section 3.8.1).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RFC3161TimestampToken"
+        },
+        {
+          "$ref": "#/$defs/TransparencyLogReceipt"
+        }
+      ]
+    },
+    "RFC3161TimestampToken": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "RFC3161TimestampToken"
+        },
+        "imprint": {
+          "$ref": "#/$defs/Digest"
+        },
+        "token": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "minLength": 1,
+          "description": "DER-encoded TimeStampToken, base64 with padding."
+        }
+      },
+      "required": [
+        "type",
+        "imprint",
+        "token"
+      ],
+      "additionalProperties": false
+    },
+    "TransparencyLogReceipt": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "TransparencyLogReceipt"
+        },
+        "imprint": {
+          "$ref": "#/$defs/Digest"
+        },
+        "log": {
+          "$ref": "#/$defs/URI"
+        },
+        "receipt": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "minLength": 1
+        },
+        "receiptFormat": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "imprint",
+        "log",
+        "receipt",
+        "receiptFormat"
+      ],
+      "additionalProperties": false
+    },
+    "TrustedTimestamp": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/TimestampEvidence"
+      }
+    },
+    "StatusEntry": {
+      "description": "BitstringStatusListEntry (section 3.9): a revocation entry or a reason (message) entry.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RevocationStatusEntry"
+        },
+        {
+          "$ref": "#/$defs/ReasonStatusEntry"
+        }
+      ]
+    },
+    "RevocationStatusEntry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "BitstringStatusListEntry"
+        },
+        "statusPurpose": {
+          "const": "revocation"
+        },
+        "statusListIndex": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "statusListCredential": {
+          "$ref": "#/$defs/URI"
+        }
+      },
+      "required": [
+        "type",
+        "statusPurpose",
+        "statusListIndex",
+        "statusListCredential"
+      ],
+      "additionalProperties": false
+    },
+    "ReasonStatusEntry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "BitstringStatusListEntry"
+        },
+        "statusPurpose": {
+          "const": "message"
+        },
+        "statusListIndex": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "statusListCredential": {
+          "$ref": "#/$defs/URI"
+        },
+        "statusSize": {
+          "const": 4
+        },
+        "statusMessage": {
+          "type": "array",
+          "minItems": 16,
+          "items": {
+            "$ref": "#/$defs/StatusMessage"
+          },
+          "maxItems": 16,
+          "description": "One message for every status value 0x0 to 0xF (section 3.9). That each value appears exactly once is checked by the verifier (schema_violation)."
+        },
+        "statusReference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/URI"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/URI"
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "statusPurpose",
+        "statusListIndex",
+        "statusListCredential",
+        "statusSize",
+        "statusMessage"
+      ],
+      "additionalProperties": false
+    },
+    "CredentialStatus": {
+      "description": "Section 3.9: an array with at least one revocation entry and at least one reason (message) entry.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/StatusEntry"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "$ref": "#/$defs/RevocationStatusEntry"
+          }
+        },
+        {
+          "contains": {
+            "$ref": "#/$defs/ReasonStatusEntry"
+          }
+        }
+      ]
+    },
+    "StatusMessage": {
+      "description": "A statusMessage item. Status values 0x1 to 0xA MUST carry the reason id fixed in vocab/revocation-reasons.json (section 5.4).",
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x1$"
+            },
+            "message": {
+              "const": "key_compromise"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x2$"
+            },
+            "message": {
+              "const": "issued_in_error"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x3$"
+            },
+            "message": {
+              "const": "superseded"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x4$"
+            },
+            "message": {
+              "const": "operator_change"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x5$"
+            },
+            "message": {
+              "const": "safety_issue"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x6$"
+            },
+            "message": {
+              "const": "misconduct"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x7$"
+            },
+            "message": {
+              "const": "security_vulnerability"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x8$"
+            },
+            "message": {
+              "const": "legal_order"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x9$"
+            },
+            "message": {
+              "const": "precautionary_investigation"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x[aA]$"
+            },
+            "message": {
+              "const": "end_of_operation"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "0x0: no reason recorded (sections 3.9, 5.4).",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x0$"
+            },
+            "message": {
+              "const": "none"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Reserved values 0xB to 0xF (sections 3.9, 5.4).",
+          "properties": {
+            "status": {
+              "type": "string",
+              "pattern": "^0x[bBcCdDeEfF]$"
+            },
+            "message": {
+              "const": "reserved"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ConductEventType": {
+      "type": "string",
+      "description": "Closed vocabulary: values of vocab/conduct-events.json (section 5.1).",
+      "enum": [
+        "deadline_met",
+        "deadline_missed",
+        "delivered_partial",
+        "renegotiation_requested",
+        "renegotiation_accepted",
+        "dispute_opened",
+        "dispute_responded",
+        "refund_issued",
+        "withdrew_with_notice",
+        "abandoned",
+        "commitment_not_revealed",
+        "agreement_revoked"
+      ]
+    },
+    "EvaluatorRelationshipType": {
+      "type": "string",
+      "description": "Closed vocabulary: values of vocab/evaluator-relationships.json (section 5.3).",
+      "enum": [
+        "counterparty",
+        "platform",
+        "third_party_with_stake",
+        "independent_third_party",
+        "unknown"
+      ]
+    },
+    "RefAgentVersionManifest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "AgentVersionManifest"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type AgentVersionManifest (section 3.7.2)."
+    },
+    "RefAccountablePartyAttestation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "AccountablePartyAttestation"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type AccountablePartyAttestation (section 3.7.2)."
+    },
+    "RefCooperationAgreement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "CooperationAgreement"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type CooperationAgreement (section 3.7.2)."
+    },
+    "RefAttestationCommitment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "AttestationCommitment"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type AttestationCommitment (section 3.7.2)."
+    },
+    "RefInteractionAttestation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "InteractionAttestation"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type InteractionAttestation (section 3.7.2)."
+    },
+    "RefAttestationResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "AttestationResponse"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type AttestationResponse (section 3.7.2)."
+    },
+    "RefOperatorHandover": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "OperatorHandover"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type OperatorHandover (section 3.7.2)."
+    },
+    "RefOperatorFreeze": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "OperatorFreeze"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type OperatorFreeze (section 3.7.2)."
+    },
+    "RefIncidentReport": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "IncidentReport"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type IncidentReport (section 3.7.2)."
+    },
+    "RefFile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "file"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        },
+        "content": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "description": "Target bytes inline, base64 with padding; digest MUST match the decoded bytes."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type file (section 3.7.2)."
+    },
+    "RefX402Offer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "x402-offer"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "chainId": {
+          "$ref": "#/$defs/ChainId"
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        },
+        "content": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "description": "Target bytes inline, base64 with padding; digest MUST match the decoded bytes."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest",
+        "mediaType"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type x402-offer (section 3.7.2)."
+    },
+    "RefX402Receipt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "x402-receipt"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "chainId": {
+          "$ref": "#/$defs/ChainId"
+        },
+        "transactionHash": {
+          "$ref": "#/$defs/TransactionHash"
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        },
+        "content": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "description": "Target bytes inline, base64 with padding; digest MUST match the decoded bytes."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest",
+        "mediaType"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type x402-receipt (section 3.7.2)."
+    },
+    "RefErc8183Job": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}:0x[0-9a-f]{40}/job/(0|[1-9][0-9]*)$",
+          "description": "Chain locator (section 3.7.3)."
+        },
+        "type": {
+          "const": "erc8183-job"
+        },
+        "chainId": {
+          "$ref": "#/$defs/ChainId"
+        },
+        "transactionHash": {
+          "$ref": "#/$defs/TransactionHash"
+        },
+        "state": {
+          "enum": [
+            "Open",
+            "Funded",
+            "Submitted",
+            "Completed",
+            "Rejected",
+            "Expired"
+          ],
+          "description": "ERC-8183 job state at the time it is cited (section 3.7.2)."
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "chainId"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type erc8183-job (section 3.7.2)."
+    },
+    "RefA2aTask": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "a2a-task"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        },
+        "content": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "description": "Target bytes inline, base64 with padding; digest MUST match the decoded bytes."
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type a2a-task (section 3.7.2).",
+      "anyOf": [
+        {
+          "description": "With a digest, mediaType is required (section 3.4).",
+          "required": [
+            "digest",
+            "mediaType"
+          ]
+        },
+        {
+          "description": "Without a digest: content MUST NOT appear (section 3.7.1).",
+          "properties": {
+            "digest": false,
+            "content": false
+          }
+        }
+      ]
+    },
+    "RefAp2Mandate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "ap2-mandate"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        },
+        "content": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "description": "Target bytes inline, base64 with padding; digest MUST match the decoded bytes."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest",
+        "mediaType"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type ap2-mandate (section 3.7.2)."
+    },
+    "RefEasAttestation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}:0x[0-9a-fA-F]{40}/attestation/0x[0-9a-fA-F]{64}$",
+          "description": "Chain locator (section 3.7.3)."
+        },
+        "type": {
+          "const": "eas-attestation"
+        },
+        "chainId": {
+          "$ref": "#/$defs/ChainId"
+        },
+        "transactionHash": {
+          "$ref": "#/$defs/TransactionHash"
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "chainId"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type eas-attestation (section 3.7.2)."
+    },
+    "RefErc8004Feedback": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}:0x[0-9a-fA-F]{40}/agent/(0|[1-9][0-9]*)/client/0x[0-9a-fA-F]{40}/feedback/(0|[1-9][0-9]*)$",
+          "description": "Chain locator (section 3.7.3)."
+        },
+        "type": {
+          "const": "erc8004-feedback"
+        },
+        "chainId": {
+          "$ref": "#/$defs/ChainId"
+        },
+        "transactionHash": {
+          "$ref": "#/$defs/TransactionHash"
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "chainId"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type erc8004-feedback (section 3.7.2)."
+    },
+    "RefX402ReceiptCompletion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/URI"
+        },
+        "type": {
+          "const": "x402-receipt"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "chainId": {
+          "$ref": "#/$defs/ChainId"
+        },
+        "transactionHash": {
+          "$ref": "#/$defs/TransactionHash"
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        },
+        "content": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Base64"
+            }
+          ],
+          "description": "Target bytes inline, base64 with padding; digest MUST match the decoded bytes."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "digest",
+        "chainId",
+        "transactionHash",
+        "mediaType"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type x402-receipt used as a completion artifact (section 3.7.2, 6.1 step 14)."
+    },
+    "RefErc8183JobCompletion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}:0x[0-9a-f]{40}/job/(0|[1-9][0-9]*)$",
+          "description": "Chain locator (section 3.7.3)."
+        },
+        "type": {
+          "const": "erc8183-job"
+        },
+        "chainId": {
+          "$ref": "#/$defs/ChainId"
+        },
+        "transactionHash": {
+          "$ref": "#/$defs/TransactionHash"
+        },
+        "state": {
+          "enum": [
+            "Completed",
+            "Rejected"
+          ],
+          "description": "ERC-8183 job state at the time it is cited; a completion artifact is Completed or Rejected (sections 3.7.2, 6.1.5)."
+        },
+        "mediaType": {
+          "$ref": "#/$defs/MediaType"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "chainId",
+        "transactionHash",
+        "state"
+      ],
+      "additionalProperties": false,
+      "description": "Reference of type erc8183-job used as a completion artifact (section 3.7.2, 6.1 step 14)."
+    },
+    "Ref": {
+      "description": "Reference of any type (section 3.7.1). Exactly one branch matches, selected by type.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RefAgentVersionManifest"
+        },
+        {
+          "$ref": "#/$defs/RefAccountablePartyAttestation"
+        },
+        {
+          "$ref": "#/$defs/RefCooperationAgreement"
+        },
+        {
+          "$ref": "#/$defs/RefAttestationCommitment"
+        },
+        {
+          "$ref": "#/$defs/RefInteractionAttestation"
+        },
+        {
+          "$ref": "#/$defs/RefAttestationResponse"
+        },
+        {
+          "$ref": "#/$defs/RefOperatorHandover"
+        },
+        {
+          "$ref": "#/$defs/RefOperatorFreeze"
+        },
+        {
+          "$ref": "#/$defs/RefIncidentReport"
+        },
+        {
+          "$ref": "#/$defs/RefFile"
+        },
+        {
+          "$ref": "#/$defs/RefX402Offer"
+        },
+        {
+          "$ref": "#/$defs/RefX402Receipt"
+        },
+        {
+          "$ref": "#/$defs/RefErc8183Job"
+        },
+        {
+          "$ref": "#/$defs/RefA2aTask"
+        },
+        {
+          "$ref": "#/$defs/RefAp2Mandate"
+        },
+        {
+          "$ref": "#/$defs/RefEasAttestation"
+        },
+        {
+          "$ref": "#/$defs/RefErc8004Feedback"
+        }
+      ]
+    },
+    "CriterionResult": {
+      "type": "object",
+      "description": "Section 4.5, CriterionResult.",
+      "properties": {
+        "criterion": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "description": "The criterionId of an acceptance criterion of the agreement."
+        },
+        "outcome": {
+          "enum": [
+            "passed",
+            "failed",
+            "partially_passed",
+            "not_evaluated"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "description": "Value in [0, 1] (range checked by the verifier: minimum/maximum are outside the validator keyword subset)."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "note": {
+          "$ref": "#/$defs/ShortText"
+        }
+      },
+      "required": [
+        "criterion",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "Performance": {
+      "type": "object",
+      "description": "Section 4.5, Performance.",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CriterionResult"
+          }
+        }
+      },
+      "required": [
+        "results"
+      ],
+      "additionalProperties": false
+    },
+    "Conduct": {
+      "type": "object",
+      "description": "Section 4.5, Conduct.",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConductEvent"
+          }
+        }
+      },
+      "required": [
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "CommitmentOpening": {
+      "type": "object",
+      "description": "Section 4.5, CommitmentOpening. anchorBlinding and counterpartyCommitments are conditionally required by the verifier (sections 6.2.2, 6.2.3).",
+      "properties": {
+        "commitment": {
+          "$ref": "#/$defs/RefAttestationCommitment"
+        },
+        "salt": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{2}){16,}$",
+          "description": "Lowercase hex of at least 16 bytes (32 hex digits)."
+        },
+        "anchorBlinding": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "anchoredAt": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/RefEasAttestation"
+              },
+              {
+                "$ref": "#/$defs/RefErc8004Feedback"
+              }
+            ]
+          }
+        },
+        "counterpartyCommitments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RefAttestationCommitment"
+          }
+        }
+      },
+      "required": [
+        "commitment",
+        "salt"
+      ],
+      "additionalProperties": false
+    },
+    "ConductEvent": {
+      "type": "object",
+      "description": "Section 4.5, ConductEvent.",
+      "properties": {
+        "event": {
+          "$ref": "#/$defs/ConductEventType"
+        },
+        "occurredAt": {
+          "$ref": "#/$defs/DateTime"
+        },
+        "evidenceMode": {
+          "enum": [
+            "proven",
+            "unilateral"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "description": "Required when evidenceMode is proven (checked by the verifier: conduct_evidence_missing).",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "note": {
+          "$ref": "#/$defs/ShortText"
+        }
+      },
+      "required": [
+        "event",
+        "occurredAt",
+        "evidenceMode"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "event": {
+              "const": "deadline_met"
+            },
+            "evidenceMode": {
+              "enum": [
+                "proven",
+                "unilateral"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "deadline_missed"
+            },
+            "evidenceMode": {
+              "enum": [
+                "proven",
+                "unilateral"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "delivered_partial"
+            },
+            "evidenceMode": {
+              "enum": [
+                "proven",
+                "unilateral"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "renegotiation_requested"
+            },
+            "evidenceMode": {
+              "enum": [
+                "proven",
+                "unilateral"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "renegotiation_accepted"
+            },
+            "evidenceMode": {
+              "enum": [
+                "proven"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "dispute_opened"
+            },
+            "evidenceMode": {
+              "enum": [
+                "proven",
+                "unilateral"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "dispute_responded"
+            },
+            "evidenceMode": {
+              "enum": [
+                "proven",
+                "unilateral"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "refund_issued"
+            },
+            "evidenceMode": {
+              "enum": [
+                "proven"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "withdrew_with_notice"
+            },
+            "evidenceMode": {
+              "enum": [
+                "proven",
+                "unilateral"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "event": {
+              "const": "abandoned"
+            },
+            "evidenceMode": {
+              "enum": [
+                "unilateral"
+              ]
+            }
+          }
+        },
+        {
+          "description": "Derived events pass the schema so that the verifier reports derived_event_asserted (section 6.1.3, step 9).",
+          "properties": {
+            "event": {
+              "enum": [
+                "commitment_not_revealed",
+                "agreement_revoked"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

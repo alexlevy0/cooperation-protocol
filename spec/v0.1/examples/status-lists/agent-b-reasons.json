@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2"
+  ],
+  "id": "https://agent-b.example/status/reasons",
+  "type": [
+    "VerifiableCredential",
+    "BitstringStatusListCredential"
+  ],
+  "issuer": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example",
+  "validFrom": "2026-11-01T00:00:00Z",
+  "credentialSubject": {
+    "id": "https://agent-b.example/status/reasons#list",
+    "type": "BitstringStatusList",
+    "statusPurpose": "message",
+    "encodedList": "uH4sIAAAAAAACE-3BAQEAAACAkP6v7ggKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAauuOl9cAAAEA"
+  },
+  "proof": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2"
+    ],
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "created": "2026-11-01T00:01:00Z",
+    "proofValue": "z...PLACEHOLDER"
+  }
+}

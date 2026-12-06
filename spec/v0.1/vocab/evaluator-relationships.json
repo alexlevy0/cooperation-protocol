@@ -1,0 +1,31 @@
+{
+  "vocabulary": "evaluator-relationships",
+  "version": "0.1",
+  "terms": [
+    {
+      "id": "counterparty",
+      "label": "Counterparty",
+      "definition": "The issuer is the other party of the agreement."
+    },
+    {
+      "id": "platform",
+      "label": "Platform",
+      "definition": "The issuer operates the marketplace, platform or escrow through which the parties transacted."
+    },
+    {
+      "id": "third_party_with_stake",
+      "label": "Third party with stake",
+      "definition": "The issuer is neither party nor platform, but has a financial or organizational interest in the outcome or in a party (for example shared ownership, funding, or a commission)."
+    },
+    {
+      "id": "independent_third_party",
+      "label": "Independent third party",
+      "definition": "The issuer declares no interest in the outcome and no link to either party."
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown",
+      "definition": "The relationship is not declared."
+    }
+  ]
+}

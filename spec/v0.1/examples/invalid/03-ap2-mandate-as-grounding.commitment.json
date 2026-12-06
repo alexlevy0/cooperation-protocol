@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/coop/v0.1/context.jsonld"
+  ],
+  "id": "urn:uuid:94a47a43-ed98-498f-87ec-fe38f1e85e42",
+  "type": [
+    "VerifiableCredential",
+    "AttestationCommitment"
+  ],
+  "issuer": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+  "validFrom": "2026-12-02T16:00:00Z",
+  "credentialSubject": {
+    "id": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example",
+    "agreement": {
+      "id": "urn:uuid:c3c6ceca-c1c5-4b38-86ec-b59bf2bffe9d",
+      "type": "CooperationAgreement",
+      "digest": "sha256:cb68ea0fc21938319d98ceb22c631abae7b41c968ea0cbf72909504c4f50d055"
+    },
+    "subjectVersionId": "sha256:44f4bdb997eddb790b0c62d93fe6e35651be276bc8e4293022f9bda0e55686b5",
+    "attestationId": "urn:uuid:c1afcd8b-ab92-4bf1-8503-fc349a5d82c8",
+    "scheme": "sha256-jcs-salted",
+    "commitment": "sha256:f3231eb5c55e25d9e666d3b586a2c41543a8f525e66216028a3c8cdf40cbf502"
+  },
+  "trustedTimestamp": [
+    {
+      "type": "RFC3161TimestampToken",
+      "imprint": "sha256:96723be840e3291ae2369d5295195231dd21b8e1109a946944449586cb36dcfc",
+      "token": "UExBQ0VIT0xERVIgUkZDIDMxNjEgVGltZVN0YW1wVG9rZW4sIG5vdCBERVIuIGdlblRpbWU9MjAyNi0xMi0wMlQxNjowMDozMFogYWNjdXJhY3k9MXMgaGFzaEFsZ29yaXRobT1pZC1zaGEyNTYgaGFzaGVkTWVzc2FnZT05NjcyM2JlODQwZTMyOTFhZTIzNjlkNTI5NTE5NTIzMWRkMjFiOGUxMTA5YTk0Njk0NDQ0OTU4NmNiMzZkY2Zj"
+    }
+  ],
+  "proof": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/coop/v0.1/context.jsonld"
+    ],
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "created": "2026-12-02T16:00:40Z",
+    "proofValue": "z...PLACEHOLDER"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "vocabulary": "response-states",
+  "version": "0.1",
+  "terms": [
+    {
+      "id": "acknowledged",
+      "label": "Acknowledged",
+      "definition": "The subject accepts the attestation as fair.",
+      "issuedBy": "subject_or_operator"
+    },
+    {
+      "id": "contested",
+      "label": "Contested",
+      "definition": "The subject disputes the attestation, in whole or part, with a statement or evidence.",
+      "issuedBy": "subject_or_operator"
+    },
+    {
+      "id": "unresolved",
+      "label": "Unresolved",
+      "definition": "The subject does not accept the attestation and records that the disagreement remains open.",
+      "issuedBy": "subject_or_operator"
+    },
+    {
+      "id": "resolved",
+      "label": "Resolved",
+      "definition": "The disagreement has been settled between the parties. Counts as resolved only when both sides have issued it.",
+      "issuedBy": "either_side"
+    },
+    {
+      "id": "withdrawn",
+      "label": "Withdrawn",
+      "definition": "The issuer withdraws the attestation or the listed items.",
+      "issuedBy": "attestation_issuer"
+    }
+  ]
+}

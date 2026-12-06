@@ -1,0 +1,24 @@
+{
+  "vocabulary": "accountable-party-capacities",
+  "version": "0.1",
+  "terms": [
+    {
+      "id": "operator",
+      "label": "Operator",
+      "definition": "The party runs the agent and is accountable for what it does.",
+      "operatorCapacity": true
+    },
+    {
+      "id": "principal",
+      "label": "Principal",
+      "definition": "The agent acts on the party's behalf under delegation; another party operates it.",
+      "operatorCapacity": false
+    },
+    {
+      "id": "operator_and_principal",
+      "label": "Operator and principal",
+      "definition": "The party both runs the agent and is the principal of its actions.",
+      "operatorCapacity": true
+    }
+  ]
+}

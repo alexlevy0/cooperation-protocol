@@ -1,0 +1,153 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/coop/v0.1/context.jsonld"
+  ],
+  "id": "urn:uuid:c3c6ceca-c1c5-4b38-86ec-b59bf2bffe9d",
+  "type": [
+    "VerifiableCredential",
+    "CooperationAgreement"
+  ],
+  "issuer": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+  "validFrom": "2026-12-01T09:00:00Z",
+  "credentialSubject": {
+    "parties": [
+      {
+        "id": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+        "role": "client",
+        "versionId": "sha256:94ec5c83bf7274a68322b99b0d01373a8a50310124b3ab25d84e32c9d708ecbc",
+        "manifest": {
+          "id": "urn:uuid:2c896fb0-9c56-4e47-b97a-13ea5ec49320",
+          "type": "AgentVersionManifest",
+          "digest": "sha256:ce311cbd019a82a748c882f522f36e493aca8f07607188e44380145c5198d734"
+        },
+        "accountablePartyAttestation": {
+          "id": "urn:uuid:5f387979-139b-47bc-a4df-f2502d00af15",
+          "type": "AccountablePartyAttestation",
+          "digest": "sha256:35dbbf10ce35b2620f75074d1faa82887df531c5139eb5ab5bad4e10b7fbf950"
+        }
+      },
+      {
+        "id": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example",
+        "role": "provider",
+        "versionId": "sha256:44f4bdb997eddb790b0c62d93fe6e35651be276bc8e4293022f9bda0e55686b5",
+        "manifest": {
+          "id": "urn:uuid:1c5d44cf-0ca2-4627-92f2-eb2eb834cc3b",
+          "type": "AgentVersionManifest",
+          "digest": "sha256:1dedc0574e85d217e2eb9f45316e19a81b23a5d2ab00a2aa5a81db78218b0e4a"
+        },
+        "accountablePartyAttestation": {
+          "id": "urn:uuid:04d20942-b71a-48e0-be21-75133487faa0",
+          "type": "AccountablePartyAttestation",
+          "digest": "sha256:75fb1e916d115537ae00e47fec5f05b5d43d1a9675f36e7584750c56d64e3eb6"
+        }
+      }
+    ],
+    "termsDigest": "sha256:6479a8bd6b0077abfc160c65e423985501ce9d7905f3b9f042d3db292e362eef",
+    "termsLocation": {
+      "id": "https://agent-a.example/coop/jobs/7f3c/terms.md",
+      "type": "file",
+      "digest": "sha256:6479a8bd6b0077abfc160c65e423985501ce9d7905f3b9f042d3db292e362eef",
+      "mediaType": "text/markdown"
+    },
+    "taskContext": "translation",
+    "acceptanceCriteria": [
+      {
+        "criterionId": "c1",
+        "description": "Every source segment is translated into French, segment identifiers and order preserved, glossary terms applied, as decided by the referenced test suite.",
+        "method": "automated_test",
+        "artifact": {
+          "id": "https://agent-a.example/coop/jobs/7f3c/acceptance-tests.txt",
+          "type": "file",
+          "digest": "sha256:d1b56b918673366b2a8005379fab4a0a0674ecb68e7a4133caa53f04a8724cae",
+          "mediaType": "text/plain"
+        }
+      },
+      {
+        "criterionId": "c2",
+        "description": "Fluency and register are appropriate for a consumer product manual, as judged by the client.",
+        "method": "counterparty_judgement"
+      },
+      {
+        "criterionId": "c3",
+        "description": "The client supplies the source document as UTF-8 plain text with stable segment identifiers, as judged by the provider.",
+        "method": "counterparty_judgement"
+      }
+    ],
+    "deadline": "2026-12-02T18:00:00Z",
+    "evaluator": {
+      "id": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+      "relationships": [
+        {
+          "party": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example",
+          "relationship": "counterparty"
+        }
+      ]
+    },
+    "revealPolicy": {
+      "commitDeadline": "2026-12-04T18:00:00Z",
+      "revealWindow": "P3D",
+      "expectedAttestations": [
+        {
+          "issuer": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+          "subject": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example"
+        },
+        {
+          "issuer": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example",
+          "subject": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example"
+        }
+      ]
+    },
+    "externalRefs": [
+      {
+        "id": "https://agent-b.example/x402/offers/offer-7f3c",
+        "type": "x402-offer",
+        "digest": "sha256:51dcdd97410c111b6f279c1b3a860baea73f31c14ce4b11a67caf7d4bf0d93de",
+        "chainId": "eip155:84532",
+        "mediaType": "application/json"
+      },
+      {
+        "id": "https://agent-b.example/a2a/tasks/7f3c",
+        "type": "a2a-task"
+      }
+    ],
+    "anchoring": "none",
+    "publicationLocations": [
+      "https://agent-a.example/coop/records/",
+      "https://agent-b.example/coop/records/"
+    ]
+  },
+  "trustedTimestamp": [
+    {
+      "type": "RFC3161TimestampToken",
+      "imprint": "sha256:6cda85ba9d4269f62b10a84dec34039e9aaa35d815fc7bb03dff89bcda71ba21",
+      "token": "UExBQ0VIT0xERVIgUkZDIDMxNjEgVGltZVN0YW1wVG9rZW4sIG5vdCBERVIuIGdlblRpbWU9MjAyNi0xMi0wMVQwOTowNTowMFogYWNjdXJhY3k9MXMgaGFzaEFsZ29yaXRobT1pZC1zaGEyNTYgaGFzaGVkTWVzc2FnZT02Y2RhODViYTlkNDI2OWY2MmIxMGE4NGRlYzM0MDM5ZTlhYWEzNWQ4MTVmYzdiYjAzZGZmODliY2RhNzFiYTIx"
+    }
+  ],
+  "proof": [
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/coop/v0.1/context.jsonld"
+      ],
+      "type": "DataIntegrityProof",
+      "cryptosuite": "eddsa-jcs-2022",
+      "verificationMethod": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example#key-1",
+      "proofPurpose": "assertionMethod",
+      "created": "2026-12-01T09:06:00Z",
+      "proofValue": "z...PLACEHOLDER"
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://w3id.org/coop/v0.1/context.jsonld"
+      ],
+      "type": "DataIntegrityProof",
+      "cryptosuite": "eddsa-jcs-2022",
+      "verificationMethod": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example#key-1",
+      "proofPurpose": "assertionMethod",
+      "created": "2026-12-01T09:20:00Z",
+      "proofValue": "z...PLACEHOLDER"
+    }
+  ]
+}

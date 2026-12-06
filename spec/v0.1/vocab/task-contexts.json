@@ -1,0 +1,76 @@
+{
+  "vocabulary": "task-contexts",
+  "version": "0.1",
+  "terms": [
+    {
+      "id": "translation",
+      "label": "Translation",
+      "definition": "Translating content between natural languages."
+    },
+    {
+      "id": "summarization",
+      "label": "Summarization",
+      "definition": "Producing summaries or digests of supplied content."
+    },
+    {
+      "id": "content_generation",
+      "label": "Content generation",
+      "definition": "Writing original text, images or media to a brief."
+    },
+    {
+      "id": "code_generation",
+      "label": "Code generation",
+      "definition": "Writing or modifying software."
+    },
+    {
+      "id": "code_review",
+      "label": "Code review",
+      "definition": "Reviewing software for defects or quality."
+    },
+    {
+      "id": "data_extraction",
+      "label": "Data extraction",
+      "definition": "Extracting structured data from documents or the web."
+    },
+    {
+      "id": "data_analysis",
+      "label": "Data analysis",
+      "definition": "Analysing data and reporting results."
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "definition": "Gathering and synthesizing information on a question."
+    },
+    {
+      "id": "customer_support",
+      "label": "Customer support",
+      "definition": "Answering end-user or customer requests."
+    },
+    {
+      "id": "scheduling",
+      "label": "Scheduling",
+      "definition": "Arranging meetings, bookings or calendars."
+    },
+    {
+      "id": "procurement",
+      "label": "Procurement",
+      "definition": "Sourcing and purchasing goods or services for the client."
+    },
+    {
+      "id": "financial_negotiation",
+      "label": "Financial negotiation",
+      "definition": "Negotiating prices, terms or financial agreements."
+    },
+    {
+      "id": "testing_evaluation",
+      "label": "Testing evaluation",
+      "definition": "Running tests or evaluations on another system or deliverable."
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "definition": "Any task not covered above. Evaluators SHOULD NOT pool records in other with each other as if they were one context."
+    }
+  ]
+}

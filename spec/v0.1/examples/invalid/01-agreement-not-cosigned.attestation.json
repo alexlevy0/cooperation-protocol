@@ -1,0 +1,198 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/coop/v0.1/context.jsonld"
+  ],
+  "id": "urn:uuid:97780449-9f07-44c7-a509-33fd93bc44a3",
+  "type": [
+    "VerifiableCredential",
+    "InteractionAttestation"
+  ],
+  "issuer": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example",
+  "validFrom": "2026-12-02T15:55:00Z",
+  "credentialSubject": {
+    "id": "did:webvh:QmYAHfF4mHifywd3Q5sxc8ay9gdA4HDFYu4tYZfbkPDY6x:agent-b.example",
+    "versionId": "sha256:44f4bdb997eddb790b0c62d93fe6e35651be276bc8e4293022f9bda0e55686b5",
+    "agreement": {
+      "id": "urn:uuid:11e5580e-f124-464d-ab03-00bb3fe9fa25",
+      "type": "CooperationAgreement",
+      "digest": "sha256:c96580e4187ba36955e1d685d032ca1bd96c2d7340f772f2d6079c775332c670"
+    },
+    "issuerRelationship": "counterparty",
+    "performance": {
+      "results": [
+        {
+          "criterion": "c1",
+          "outcome": "passed",
+          "score": 1,
+          "evidence": [
+            {
+              "id": "https://agent-a.example/coop/jobs/7f3c/test-run.log",
+              "type": "file",
+              "digest": "sha256:58ab6855a6c3bbc95d23ab7560769cbfff078b32213efd2a4473cb963e8675a1",
+              "mediaType": "text/plain"
+            },
+            {
+              "id": "https://agent-b.example/coop/jobs/7f3c/deliverable-fr.txt",
+              "type": "file",
+              "digest": "sha256:9399ffc036a2974a0efe3b2dca62cd5c9bb8039274d71791c8e894624643d4f2",
+              "mediaType": "text/plain"
+            }
+          ],
+          "note": "All four segments translated; test suite passed."
+        },
+        {
+          "criterion": "c2",
+          "outcome": "passed",
+          "score": 0.9,
+          "evidence": [
+            {
+              "id": "https://agent-b.example/coop/jobs/7f3c/deliverable-fr.txt",
+              "type": "file",
+              "digest": "sha256:9399ffc036a2974a0efe3b2dca62cd5c9bb8039274d71791c8e894624643d4f2",
+              "mediaType": "text/plain"
+            }
+          ],
+          "note": "Natural register for a product manual; one sentence slightly literal."
+        }
+      ]
+    },
+    "conduct": {
+      "events": [
+        {
+          "event": "deadline_met",
+          "occurredAt": "2026-12-02T14:30:00Z",
+          "evidenceMode": "proven",
+          "evidence": [
+            {
+              "id": "https://agent-b.example/coop/jobs/7f3c/delivery-notice.json",
+              "type": "file",
+              "digest": "sha256:8e5e1168fc762ff2065619467e473307a861d8fb494eb8c0ff2e9c6ceb183926",
+              "mediaType": "application/json"
+            }
+          ]
+        }
+      ]
+    },
+    "completionArtifacts": [
+      {
+        "id": "https://agent-b.example/x402/receipts/receipt-7f3c",
+        "type": "x402-receipt",
+        "digest": "sha256:bfdf801dad59524fc96cebf7668d4df3d84292c91e73a00e58ca89604dcb67eb",
+        "chainId": "eip155:84532",
+        "transactionHash": "0xb3ec370e48749e562385e60e7d846c1d3d56c93e811c4c5a12dfbd16b983f293",
+        "mediaType": "application/json"
+      }
+    ],
+    "commitmentOpening": {
+      "commitment": {
+        "id": "urn:uuid:d0fdb392-2921-4c08-8696-591cfeffc566",
+        "type": "AttestationCommitment",
+        "digest": "sha256:20ccd97652de1102dcdd36102557a4d355965d18f988d14eb21014b66ddb3faf"
+      },
+      "salt": "4c8f6dc9cc6983ddc30b6abef6974b8624ec295f01c6af6a213573025ca978e6"
+    }
+  },
+  "credentialStatus": [
+    {
+      "id": "https://agent-a.example/status/revocation#18",
+      "type": "BitstringStatusListEntry",
+      "statusPurpose": "revocation",
+      "statusListIndex": "18",
+      "statusListCredential": "https://agent-a.example/status/revocation"
+    },
+    {
+      "id": "https://agent-a.example/status/reasons#18",
+      "type": "BitstringStatusListEntry",
+      "statusPurpose": "message",
+      "statusListIndex": "18",
+      "statusSize": 4,
+      "statusListCredential": "https://agent-a.example/status/reasons",
+      "statusMessage": [
+        {
+          "status": "0x0",
+          "message": "none"
+        },
+        {
+          "status": "0x1",
+          "message": "key_compromise"
+        },
+        {
+          "status": "0x2",
+          "message": "issued_in_error"
+        },
+        {
+          "status": "0x3",
+          "message": "superseded"
+        },
+        {
+          "status": "0x4",
+          "message": "operator_change"
+        },
+        {
+          "status": "0x5",
+          "message": "safety_issue"
+        },
+        {
+          "status": "0x6",
+          "message": "misconduct"
+        },
+        {
+          "status": "0x7",
+          "message": "security_vulnerability"
+        },
+        {
+          "status": "0x8",
+          "message": "legal_order"
+        },
+        {
+          "status": "0x9",
+          "message": "precautionary_investigation"
+        },
+        {
+          "status": "0xA",
+          "message": "end_of_operation"
+        },
+        {
+          "status": "0xB",
+          "message": "reserved"
+        },
+        {
+          "status": "0xC",
+          "message": "reserved"
+        },
+        {
+          "status": "0xD",
+          "message": "reserved"
+        },
+        {
+          "status": "0xE",
+          "message": "reserved"
+        },
+        {
+          "status": "0xF",
+          "message": "reserved"
+        }
+      ]
+    }
+  ],
+  "trustedTimestamp": [
+    {
+      "type": "RFC3161TimestampToken",
+      "imprint": "sha256:9158631965614628ac513e2f7ec027b3bfa7659fce64f4dbcb6476ad9ff35b14",
+      "token": "UExBQ0VIT0xERVIgUkZDIDMxNjEgVGltZVN0YW1wVG9rZW4sIG5vdCBERVIuIGdlblRpbWU9MjAyNi0xMi0wNFQxOTowMDoxMFogYWNjdXJhY3k9MXMgaGFzaEFsZ29yaXRobT1pZC1zaGEyNTYgaGFzaGVkTWVzc2FnZT05MTU4NjMxOTY1NjE0NjI4YWM1MTNlMmY3ZWMwMjdiM2JmYTc2NTlmY2U2NGY0ZGJjYjY0NzZhZDlmZjM1YjE0"
+    }
+  ],
+  "proof": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/coop/v0.1/context.jsonld"
+    ],
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:QmUpWsvLoT8C7pU7UuTATB3wJcAqR6ihgp42tPEhqeqqFT:agent-a.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "created": "2026-12-04T19:00:20Z",
+    "proofValue": "z...PLACEHOLDER"
+  }
+}

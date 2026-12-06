@@ -1,0 +1,9 @@
+2026-12-02T15:00:00Z test-runner 1.4.2 (fictional)
+suite      sha256:d1b56b918673366b2a8005379fab4a0a0674ecb68e7a4133caa53f04a8724cae
+source     sha256:232b5627f4f1b6d6ce95a105d483051d26de8a1ac7bb19f1e7157b092b440683
+deliverable sha256:9399ffc036a2974a0efe3b2dca62cd5c9bb8039274d71791c8e894624643d4f2
+c1-segments      PASS  4/4 segment ids present, order preserved
+c1-language      PASS  min confidence 0.99 (fr)
+c1-glossary      PASS  1/1 glossary terms rendered ("status light" -> "voyant d'état")
+c1-placeholders  PASS
+RESULT c1 PASSED

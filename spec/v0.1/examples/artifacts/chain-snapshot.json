@@ -1,0 +1,20 @@
+{
+  "description": "Fictional snapshot of chain data fetched by the verifier (spec.md section 6.5). A real verifier fetches or proves this against a trusted block header.",
+  "chainId": "eip155:84532",
+  "source": "fictional Base Sepolia RPC endpoint",
+  "fetchedAt": "2026-12-06T08:00:00Z",
+  "transactions": [
+    {
+      "hash": "0xb3ec370e48749e562385e60e7d846c1d3d56c93e811c4c5a12dfbd16b983f293",
+      "status": "success",
+      "blockNumber": 18734512,
+      "blockTimestamp": "2026-12-02T15:10:12Z",
+      "transfer": {
+        "asset": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+        "from": "0x511862145cd9d62fd0dbb0f5c7d265fc5053c099",
+        "to": "0x32c6c366c8ae553c1f15a60aaa8961fdbbe500cc",
+        "amount": "5000000"
+      }
+    }
+  ]
+}

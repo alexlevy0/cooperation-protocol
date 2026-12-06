@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2"
+  ],
+  "id": "https://northwind-publishing.example/status/reasons",
+  "type": [
+    "VerifiableCredential",
+    "BitstringStatusListCredential"
+  ],
+  "issuer": "did:webvh:Qmb6ddt1mzUDyaPCFKqjqxuWxFptHgixvRB6SYon9z6vVc:northwind-publishing.example",
+  "validFrom": "2026-11-01T00:00:00Z",
+  "credentialSubject": {
+    "id": "https://northwind-publishing.example/status/reasons#list",
+    "type": "BitstringStatusList",
+    "statusPurpose": "message",
+    "encodedList": "uH4sIAAAAAAACE-3BAQEAAACAkP6v7ggKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAauuOl9cAAAEA"
+  },
+  "proof": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2"
+    ],
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:Qmb6ddt1mzUDyaPCFKqjqxuWxFptHgixvRB6SYon9z6vVc:northwind-publishing.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "created": "2026-11-01T00:01:00Z",
+    "proofValue": "z...PLACEHOLDER"
+  }
+}

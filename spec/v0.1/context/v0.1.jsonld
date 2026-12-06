@@ -1,0 +1,413 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "coop": "https://w3id.org/coop/v0.1#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "AgentVersionManifest": "coop:AgentVersionManifest",
+    "AccountablePartyAttestation": "coop:AccountablePartyAttestation",
+    "CooperationAgreement": "coop:CooperationAgreement",
+    "AttestationCommitment": "coop:AttestationCommitment",
+    "InteractionAttestation": "coop:InteractionAttestation",
+    "AttestationResponse": "coop:AttestationResponse",
+    "OperatorHandover": "coop:OperatorHandover",
+    "OperatorFreeze": "coop:OperatorFreeze",
+    "IncidentReport": "coop:IncidentReport",
+    "RFC3161TimestampToken": "coop:RFC3161TimestampToken",
+    "TransparencyLogReceipt": "coop:TransparencyLogReceipt",
+    "file": "coop:file",
+    "x402-offer": "coop:x402-offer",
+    "x402-receipt": "coop:x402-receipt",
+    "erc8183-job": "coop:erc8183-job",
+    "a2a-task": "coop:a2a-task",
+    "ap2-mandate": "coop:ap2-mandate",
+    "eas-attestation": "coop:eas-attestation",
+    "erc8004-feedback": "coop:erc8004-feedback",
+    "trustedTimestamp": {
+      "@id": "coop:trustedTimestamp",
+      "@container": "@set"
+    },
+    "imprint": {
+      "@id": "coop:imprint"
+    },
+    "token": {
+      "@id": "coop:token"
+    },
+    "log": {
+      "@id": "coop:log",
+      "@type": "@id"
+    },
+    "receipt": {
+      "@id": "coop:receipt"
+    },
+    "receiptFormat": {
+      "@id": "coop:receiptFormat"
+    },
+    "digest": {
+      "@id": "coop:digest"
+    },
+    "chainId": {
+      "@id": "coop:chainId"
+    },
+    "transactionHash": {
+      "@id": "coop:transactionHash"
+    },
+    "state": {
+      "@id": "coop:state"
+    },
+    "content": {
+      "@id": "coop:content"
+    },
+    "evidence": {
+      "@id": "https://www.w3.org/2018/credentials#evidence",
+      "@type": "@id"
+    },
+    "versionId": {
+      "@id": "coop:versionId"
+    },
+    "models": {
+      "@id": "coop:models",
+      "@container": "@set"
+    },
+    "identifier": {
+      "@id": "coop:identifier"
+    },
+    "provider": {
+      "@id": "coop:provider"
+    },
+    "signature": {
+      "@id": "coop:signature"
+    },
+    "harnessDigest": {
+      "@id": "coop:harnessDigest"
+    },
+    "promptsDigest": {
+      "@id": "coop:promptsDigest"
+    },
+    "toolsDigest": {
+      "@id": "coop:toolsDigest"
+    },
+    "additionalComponents": {
+      "@id": "coop:additionalComponents",
+      "@container": "@set"
+    },
+    "componentLocations": {
+      "@id": "coop:componentLocations",
+      "@container": "@set"
+    },
+    "runtimeEvidence": {
+      "@id": "coop:runtimeEvidence",
+      "@container": "@set"
+    },
+    "lineage": {
+      "@id": "coop:lineage"
+    },
+    "relation": {
+      "@id": "coop:relation"
+    },
+    "parentAgent": {
+      "@id": "coop:parentAgent",
+      "@type": "@id"
+    },
+    "parentVersionId": {
+      "@id": "coop:parentVersionId"
+    },
+    "parentManifest": {
+      "@id": "coop:parentManifest"
+    },
+    "issuerRole": {
+      "@id": "coop:issuerRole"
+    },
+    "accountableParty": {
+      "@id": "coop:accountableParty"
+    },
+    "capacity": {
+      "@id": "coop:capacity"
+    },
+    "delegationScope": {
+      "@id": "coop:delegationScope"
+    },
+    "partyType": {
+      "@id": "coop:partyType"
+    },
+    "jurisdiction": {
+      "@id": "coop:jurisdiction"
+    },
+    "intermediaryHandle": {
+      "@id": "coop:intermediaryHandle"
+    },
+    "taskContexts": {
+      "@id": "coop:taskContexts",
+      "@container": "@set"
+    },
+    "maxValue": {
+      "@id": "coop:maxValue"
+    },
+    "delegationDocument": {
+      "@id": "coop:delegationDocument"
+    },
+    "amount": {
+      "@id": "coop:amount"
+    },
+    "currency": {
+      "@id": "coop:currency"
+    },
+    "parties": {
+      "@id": "coop:parties",
+      "@container": "@set"
+    },
+    "role": {
+      "@id": "coop:role"
+    },
+    "manifest": {
+      "@id": "coop:manifest"
+    },
+    "accountablePartyAttestation": {
+      "@id": "coop:accountablePartyAttestation"
+    },
+    "termsDigest": {
+      "@id": "coop:termsDigest"
+    },
+    "termsLocation": {
+      "@id": "coop:termsLocation"
+    },
+    "taskContext": {
+      "@id": "coop:taskContext"
+    },
+    "acceptanceCriteria": {
+      "@id": "coop:acceptanceCriteria",
+      "@container": "@set"
+    },
+    "criterionId": {
+      "@id": "coop:criterionId"
+    },
+    "method": {
+      "@id": "coop:method"
+    },
+    "artifact": {
+      "@id": "coop:artifact"
+    },
+    "deadline": {
+      "@id": "coop:deadline",
+      "@type": "xsd:dateTime"
+    },
+    "evaluator": {
+      "@id": "coop:evaluator"
+    },
+    "relationships": {
+      "@id": "coop:relationships",
+      "@container": "@set"
+    },
+    "party": {
+      "@id": "coop:party",
+      "@type": "@id"
+    },
+    "relationship": {
+      "@id": "coop:relationship"
+    },
+    "revealPolicy": {
+      "@id": "coop:revealPolicy"
+    },
+    "commitDeadline": {
+      "@id": "coop:commitDeadline",
+      "@type": "xsd:dateTime"
+    },
+    "revealWindow": {
+      "@id": "coop:revealWindow",
+      "@type": "xsd:duration"
+    },
+    "timestampAuthorities": {
+      "@id": "coop:timestampAuthorities",
+      "@container": "@set"
+    },
+    "expectedAttestations": {
+      "@id": "coop:expectedAttestations",
+      "@container": "@set",
+      "@context": {
+        "@protected": true,
+        "issuer": {
+          "@id": "coop:expectedIssuer",
+          "@type": "@id"
+        }
+      }
+    },
+    "subject": {
+      "@id": "coop:subject",
+      "@type": "@id"
+    },
+    "externalRefs": {
+      "@id": "coop:externalRefs",
+      "@container": "@set"
+    },
+    "renegotiates": {
+      "@id": "coop:renegotiates"
+    },
+    "anchoring": {
+      "@id": "coop:anchoring"
+    },
+    "publicationLocations": {
+      "@id": "coop:publicationLocations",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "agreement": {
+      "@id": "coop:agreement"
+    },
+    "subjectVersionId": {
+      "@id": "coop:subjectVersionId"
+    },
+    "attestationId": {
+      "@id": "coop:attestationId",
+      "@type": "@id"
+    },
+    "scheme": {
+      "@id": "coop:scheme"
+    },
+    "commitment": {
+      "@id": "coop:commitment"
+    },
+    "anchor": {
+      "@id": "coop:anchor"
+    },
+    "value": {
+      "@id": "coop:value"
+    },
+    "anchoredAt": {
+      "@id": "coop:anchoredAt",
+      "@container": "@set"
+    },
+    "issuerRelationship": {
+      "@id": "coop:issuerRelationship"
+    },
+    "performance": {
+      "@id": "coop:performance"
+    },
+    "results": {
+      "@id": "coop:results",
+      "@container": "@set"
+    },
+    "criterion": {
+      "@id": "coop:criterion"
+    },
+    "outcome": {
+      "@id": "coop:outcome"
+    },
+    "score": {
+      "@id": "coop:score",
+      "@type": "xsd:decimal"
+    },
+    "note": {
+      "@id": "coop:note"
+    },
+    "conduct": {
+      "@id": "coop:conduct"
+    },
+    "events": {
+      "@id": "coop:events",
+      "@container": "@list"
+    },
+    "event": {
+      "@id": "coop:event"
+    },
+    "occurredAt": {
+      "@id": "coop:occurredAt",
+      "@type": "xsd:dateTime"
+    },
+    "evidenceMode": {
+      "@id": "coop:evidenceMode"
+    },
+    "completionArtifacts": {
+      "@id": "coop:completionArtifacts",
+      "@container": "@set"
+    },
+    "commitmentOpening": {
+      "@id": "coop:commitmentOpening"
+    },
+    "salt": {
+      "@id": "coop:salt"
+    },
+    "anchorBlinding": {
+      "@id": "coop:anchorBlinding"
+    },
+    "counterpartyCommitments": {
+      "@id": "coop:counterpartyCommitments",
+      "@container": "@set"
+    },
+    "attestation": {
+      "@id": "coop:attestation"
+    },
+    "responseState": {
+      "@id": "coop:responseState"
+    },
+    "inReplyTo": {
+      "@id": "coop:inReplyTo"
+    },
+    "statement": {
+      "@id": "coop:statement"
+    },
+    "statementDocument": {
+      "@id": "coop:statementDocument"
+    },
+    "withdrawnItems": {
+      "@id": "coop:withdrawnItems",
+      "@container": "@set"
+    },
+    "fromOperator": {
+      "@id": "coop:fromOperator"
+    },
+    "toOperator": {
+      "@id": "coop:toOperator"
+    },
+    "effectiveAt": {
+      "@id": "coop:effectiveAt",
+      "@type": "xsd:dateTime"
+    },
+    "lastVersionId": {
+      "@id": "coop:lastVersionId"
+    },
+    "firstVersionId": {
+      "@id": "coop:firstVersionId"
+    },
+    "action": {
+      "@id": "coop:action"
+    },
+    "reason": {
+      "@id": "coop:reason"
+    },
+    "versionIds": {
+      "@id": "coop:versionIds",
+      "@container": "@set"
+    },
+    "previousFreeze": {
+      "@id": "coop:previousFreeze"
+    },
+    "incidentReports": {
+      "@id": "coop:incidentReports",
+      "@container": "@set"
+    },
+    "reporterRole": {
+      "@id": "coop:reporterRole"
+    },
+    "category": {
+      "@id": "coop:category"
+    },
+    "severity": {
+      "@id": "coop:severity"
+    },
+    "summary": {
+      "@id": "coop:summary"
+    },
+    "details": {
+      "@id": "coop:details"
+    },
+    "relatedAgreement": {
+      "@id": "coop:relatedAgreement"
+    },
+    "updates": {
+      "@id": "coop:updates"
+    },
+    "incidentStatus": {
+      "@id": "coop:incidentStatus"
+    }
+  }
+}
